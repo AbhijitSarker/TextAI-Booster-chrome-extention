@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TextAI Booster – Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <header class="page-header">
+      <div class="header-brand">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <h1 class="brand-title">TextAI Booster <span class="brand-sub">Settings</span></h1>
+      </div>
+      <p class="header-desc">
+        All API keys are stored locally in your browser and are never sent to any third-party server — only directly to the AI provider you choose.
+      </p>
+    </header>
+
+    <!-- Status banner -->
+    <div id="statusBanner" class="status-banner hidden" role="alert" aria-live="polite"></div>
+
+    <form id="settingsForm" autocomplete="off" novalidate>
+
+      <!-- ── Section: Provider ───────────────────────── -->
+      <section class="card">
+        <h2 class="card-title">Provider</h2>
+        <p class="card-desc">Select which AI provider to use for processing.</p>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="provider" id="providerOpenAI" value="openai" />
+            <span class="radio-custom"></span>
+            <div>
+              <span class="radio-title">OpenAI</span>
+              <span class="radio-hint">GPT-3.5, GPT-4, or any compatible model</span>
+            </div>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="provider" id="providerGemini" value="gemini" />
+            <span class="radio-custom"></span>
+            <div>
+              <span class="radio-title">Google Gemini</span>
+              <span class="radio-hint">gemini-pro or other Gemini models</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- ── Section: Models ────────────────────────── -->
+      <section class="card">
+        <h2 class="card-title">Models</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="openaiModel">OpenAI model</label>
+            <input
+              type="text"
+              id="openaiModel"
+              class="form-input"
+              placeholder="gpt-3.5-turbo"
+              aria-describedby="openaiModelHint"
+            />
+            <span class="field-hint" id="openaiModelHint">
+              e.g. gpt-3.5-turbo, gpt-4, gpt-4-turbo
+            </span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="geminiModel">Gemini model</label>
+            <input
+              type="text"
+              id="geminiModel"
+              class="form-input"
+              placeholder="gemini-pro"
+              aria-describedby="geminiModelHint"
+            />
+            <span class="field-hint" id="geminiModelHint">
+              e.g. gemini-pro, gemini-1.5-pro
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Section: API Keys ──────────────────────── -->
+      <section class="card">
+        <h2 class="card-title">API Keys</h2>
+        <p class="card-desc">
+          Keys are stored securely in <code>chrome.storage.sync</code> and only accessed by the background script when making AI requests.
+        </p>
+
+        <!-- OpenAI key -->
+        <div class="key-group">
+          <label class="form-label" for="openaiApiKey">OpenAI API key</label>
+          <div class="key-input-row">
+            <input
+              type="password"
+              id="openaiApiKey"
+              class="form-input key-input"
+              placeholder="sk-…"
+              autocomplete="new-password"
+              aria-label="OpenAI API key"
+            />
+            <button type="button" class="btn-toggle-key" id="toggleOpenAIKey" aria-label="Show or hide OpenAI key">Show</button>
+            <button type="button" class="btn-verify" id="verifyOpenAIKey" aria-label="Verify OpenAI key">Verify</button>
+          </div>
+          <div class="verify-status" id="openaiVerifyStatus" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Gemini key -->
+        <div class="key-group">
+          <label class="form-label" for="geminiApiKey">Gemini API key</label>
+          <div class="key-input-row">
+            <input
+              type="password"
+              id="geminiApiKey"
+              class="form-input key-input"
+              placeholder="AIza…"
+              autocomplete="new-password"
+              aria-label="Gemini API key"
+            />
+            <button type="button" class="btn-toggle-key" id="toggleGeminiKey" aria-label="Show or hide Gemini key">Show</button>
+            <button type="button" class="btn-verify" id="verifyGeminiKey" aria-label="Verify Gemini key">Verify</button>
+          </div>
+          <div class="verify-status" id="geminiVerifyStatus" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ── Section: Prompt templates ─────────────── -->
+      <section class="card">
+        <h2 class="card-title">Prompt Templates</h2>
+        <p class="card-desc">
+          Customise how each action phrases its request to the AI.
+          Use <code>{{text}}</code> where your input text should be inserted.
+          Leave blank to use the default.
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="templateImprove">✏ Improve</label>
+          <textarea id="templateImprove" class="form-textarea" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="templateSummarize">📋 Summarize</label>
+          <textarea id="templateSummarize" class="form-textarea" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="templateHumanize">👤 Humanize</label>
+          <textarea id="templateHumanize" class="form-textarea" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="templateEnhance">✨ Enhance</label>
+          <textarea id="templateEnhance" class="form-textarea" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="templateElaborate">⤡ Elaborate</label>
+          <textarea id="templateElaborate" class="form-textarea" rows="2"></textarea>
+        </div>
+
+        <button type="button" id="resetTemplatesBtn" class="btn-reset">
+          Reset all templates to defaults
+        </button>
+      </section>
+
+      <!-- ── Section: Extras ────────────────────────── -->
+      <section class="card">
+        <h2 class="card-title">Extras</h2>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="analyticsOptIn" />
+          <span class="checkbox-custom"></span>
+          <div>
+            <span class="checkbox-title">Allow anonymous usage statistics</span>
+            <span class="checkbox-hint">
+              Not yet implemented — reserved for a future version. No data is currently collected.
+            </span>
+          </div>
+        </label>
+
+        <div class="extras-actions">
+          <button type="button" id="clearHistoryBtn" class="btn-danger-outline">
+            Clear history
+          </button>
+        </div>
+      </section>
+
+      <!-- ── Save ───────────────────────────────────── -->
+      <div class="form-footer">
+        <button type="submit" class="btn-primary" id="saveBtn">Save settings</button>
+      </div>
+
+    </form>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
+

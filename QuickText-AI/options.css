@@ -1,0 +1,507 @@
+/* ────────────────────────────────────────────────
+   TextAI Booster – options.css
+   Full-page settings with light/dark theme
+   ──────────────────────────────────────────────── */
+
+/* ── Theme variables ─────────────────────────── */
+:root {
+  --bg:             #f5f7fa;
+  --page-bg:        #ffffff;
+  --border:         #dde3ec;
+  --text:           #1a202c;
+  --text-muted:     #718096;
+  --accent:         #3b82f6;
+  --accent-hover:   #2563eb;
+  --accent-light:   #eff6ff;
+  --success-bg:     #ecfdf5;
+  --success-text:   #065f46;
+  --warning-bg:     #fffbeb;
+  --warning-text:   #92400e;
+  --error-bg:       #fef2f2;
+  --error-text:     #991b1b;
+  --danger:         #dc2626;
+  --danger-hover:   #b91c1c;
+  --radius:         8px;
+  --font:           system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:             #0f0f1a;
+    --page-bg:        #1a1a2e;
+    --border:         #2d3748;
+    --text:           #e2e8f0;
+    --text-muted:     #a0aec0;
+    --accent:         #60a5fa;
+    --accent-hover:   #93c5fd;
+    --accent-light:   #1e3a5f;
+    --success-bg:     #064e3b;
+    --success-text:   #6ee7b7;
+    --warning-bg:     #451a03;
+    --warning-text:   #fcd34d;
+    --error-bg:       #450a0a;
+    --error-text:     #fca5a5;
+    --danger:         #f87171;
+    --danger-hover:   #fca5a5;
+  }
+}
+
+/* ── Reset ───────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ── Page layout ─────────────────────────────── */
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* ── Header ──────────────────────────────────── */
+.page-header {
+  margin-bottom: 20px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.brand-icon {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.brand-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.brand-sub {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.header-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── Status banner ───────────────────────────── */
+.status-banner {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.status-banner.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border: 1px solid var(--success-text);
+}
+
+.status-banner.warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border: 1px solid var(--warning-text);
+}
+
+.status-banner.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-text);
+}
+
+.hidden { display: none !important; }
+
+/* ── Cards ───────────────────────────────────── */
+.card {
+  background: var(--page-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.card-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ── Radio buttons ───────────────────────────── */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.radio-label:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+
+.radio-label input[type="radio"] {
+  display: none;
+}
+
+.radio-custom {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  margin-top: 2px;
+  transition: border-color 0.15s;
+  position: relative;
+}
+
+.radio-custom::after {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.15s;
+}
+
+.radio-label input[type="radio"]:checked ~ .radio-custom {
+  border-color: var(--accent);
+}
+
+.radio-label input[type="radio"]:checked ~ .radio-custom::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.radio-label input[type="radio"]:checked ~ div .radio-title {
+  color: var(--accent);
+}
+
+.radio-title {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.radio-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ── Form rows / groups ──────────────────────── */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-input {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--font);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+.form-input::placeholder { color: var(--text-muted); }
+
+.field-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--font);
+  resize: vertical;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+/* ── API key inputs ──────────────────────────── */
+.key-group {
+  margin-bottom: 14px;
+}
+
+.key-group:last-of-type {
+  margin-bottom: 0;
+}
+
+.key-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.key-input {
+  flex: 1;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.btn-toggle-key,
+.btn-verify {
+  padding: 7px 12px;
+  font-size: 12px;
+  font-family: var(--font);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-toggle-key {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.btn-toggle-key:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.btn-verify {
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn-verify:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-verify:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.verify-status {
+  margin-top: 4px;
+  font-size: 12px;
+  min-height: 18px;
+}
+
+.verify-status.ok    { color: var(--success-text); }
+.verify-status.fail  { color: var(--error-text); }
+.verify-status.spin  { color: var(--text-muted); }
+
+/* ── Reset templates button ──────────────────── */
+.btn-reset {
+  margin-top: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-family: var(--font);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-reset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Checkboxes ──────────────────────────────── */
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
+.checkbox-label input[type="checkbox"] { display: none; }
+
+.checkbox-custom {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 2px solid var(--border);
+  margin-top: 2px;
+  position: relative;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.checkbox-label input[type="checkbox"]:checked ~ .checkbox-custom {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.checkbox-custom::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 5px;
+  height: 8px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.15s;
+}
+
+.checkbox-label input[type="checkbox"]:checked ~ .checkbox-custom::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.checkbox-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.checkbox-hint {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── Extras ──────────────────────────────────── */
+.extras-actions {
+  margin-top: 4px;
+}
+
+.btn-danger-outline {
+  padding: 7px 14px;
+  font-size: 12px;
+  font-family: var(--font);
+  background: transparent;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  color: var(--danger);
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-danger-outline:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* ── Save button ─────────────────────────────── */
+.form-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+.btn-primary {
+  padding: 10px 28px;
+  font-size: 14px;
+  font-family: var(--font);
+  font-weight: 600;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
